@@ -9,6 +9,7 @@ import Dashboard from './components/Dashboard.jsx';
 import { Six, Contact, Footer } from './components/Bottom.jsx';
 import Brochure from './components/Brochure.jsx';
 import LiveDemo from './components/LiveDemo.jsx';
+import BookMeeting from './components/BookMeeting.jsx';
 
 const modeFromHash = () => (window.location.hash === '#partners' ? 'partner' : 'restaurant');
 
@@ -51,6 +52,7 @@ export default function App() {
         <Dashboard mode={mode} />
         <Six mode={mode} />
         <Brochure mode={mode} />
+        <BookMeeting mode={mode} />
         <Contact mode={mode} />
       </main>
       <Footer />

@@ -2,7 +2,8 @@
 //  • fills __SITE_URL__ in index.html with VITE_SITE_URL (default https://liberq.co.uk)
 //  • writes real HTML files for /privacy-policy and /terms-conditions with their own
 //    title, description and share details (social apps don't run JavaScript)
-//  • writes robots.txt and sitemap.xml
+//  • writes robots.txt and sitemap.xml (the blog's own sitemap, blog/sitemap.xml, is
+//    written by the admin API when posts are published)
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -50,9 +51,9 @@ export default function seo() {
         fs.writeFileSync(`${dir}.html`, pageHtml);
       }
       const today = new Date().toISOString().slice(0, 10);
-      const urls = [{ loc: `${site}/`, priority: '1.0', freq: 'weekly' }, ...PAGES.map((p) => ({ loc: `${site}${p.path}`, priority: '0.3', freq: 'yearly' }))];
+      const urls = [{ loc: `${site}/`, priority: '1.0', freq: 'weekly' }, { loc: `${site}/blog`, priority: '0.8', freq: 'daily' }, ...PAGES.map((p) => ({ loc: `${site}${p.path}`, priority: '0.3', freq: 'yearly' }))];
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.priority}</priority></url>`).join('\n')}\n</urlset>\n`);
-      fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+      fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /blog/_template.html\n\nSitemap: ${site}/sitemap.xml\nSitemap: ${site}/blog/sitemap.xml\n`);
     },
   };
 }

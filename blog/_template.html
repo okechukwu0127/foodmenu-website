@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Page template for liberq.co.uk/blog. The admin API (foodMenuAdminAPI,
+      content service) fills the two blog:… markers with each page's <head>
+      tags and its content, and publishes the result. Keep both markers, and
+      don't add a title tag: every page sets its own.
+    -->
+
+    <!-- Google Consent Mode v2: everything denied until the visitor accepts in the cookie banner.
+         A saved choice ('liberq-consent' in localStorage) is applied before GTM loads. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      var liberqConsent = null;
+      try {
+        liberqConsent = localStorage.getItem("liberq-consent");
+      } catch (e) {}
+      var liberqG = liberqConsent === "granted" ? "granted" : "denied";
+      gtag("consent", "default", {
+        ad_storage: liberqG,
+        ad_user_data: liberqG,
+        ad_personalization: liberqG,
+        analytics_storage: liberqG,
+        wait_for_update: 500,
+      });
+      gtag("js", new Date());
+    </script>
+    <!-- Google tag (GTM-WVVJPPGR) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WVVJPPGR"
+    ></script>
+
+    <meta name="theme-color" content="#09080D" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    <!--blog:head-->
+    <script type="module" src="/src/blog/blog.js"></script>
+  </head>
+  <body class="blog-page">
+    <a class="blog-skip" href="#main">Skip to content</a>
+    <header class="blog-nav" data-nav>
+      <div class="blog-wrap blog-nav-in">
+        <a class="blog-logo" href="/" aria-label="LiberQ home"><img src="/assets/brand/logo.svg" alt="LiberQ" width="120" height="34" /></a>
+        <nav class="blog-nav-links" aria-label="Main">
+          <a href="/blog" aria-current="page">Blog</a>
+          <a href="/#restaurants">For restaurants</a>
+          <a href="/#partners">Partners</a>
+        </nav>
+        <a class="blog-btn blog-btn--main blog-btn--sm" href="https://vendor.liberq.co.uk/signup?utm_source=blog&amp;utm_medium=nav&amp;utm_campaign=restaurant_signup">Get your app</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <!--blog:main-->
+    </main>
+    <footer class="blog-footer">
+      <div class="blog-wrap blog-footer-in">
+        <span class="blog-footer-brand">
+          <img src="/assets/brand/logo.svg" alt="LiberQ" width="92" height="26" loading="lazy" />
+          <span class="blog-socials">
+            <a class="blog-social blog-social--youtube" href="https://www.youtube.com/@liberq-tech-talk" target="_blank" rel="noopener" aria-label="LiberQ Tech Talk on YouTube" title="LiberQ Tech Talk on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg></a>
+            <a class="blog-social blog-social--linkedin" href="https://www.linkedin.com/company/liberq/posts" target="_blank" rel="noopener" aria-label="LiberQ on LinkedIn" title="LiberQ on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+            <a class="blog-social blog-social--x" href="https://x.com/liberq0" target="_blank" rel="noopener" aria-label="LiberQ on X" title="LiberQ on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a>
+          </span>
+        </span>
+        <span>White-label ordering apps with an AI waiter built in · <a href="mailto:hello@liberq.co.uk">hello@liberq.co.uk</a></span>
+        <span class="blog-footer-links">
+          <a href="/blog/rss.xml">RSS</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms-conditions">Terms and Conditions</a>
+          <button type="button" class="blog-linkbtn" data-cookie-settings>Cookie settings</button>
+          <span>© <span data-year>2026</span> LiberQ Creatives Limited · Registered in England and Wales, company no. 17602375</span>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

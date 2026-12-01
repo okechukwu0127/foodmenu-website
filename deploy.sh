@@ -31,6 +31,7 @@ aws sts get-caller-identity --profile "$PROFILE" >/dev/null 2>&1 || aws sso logi
 echo "==> Building for $ENV (vite --mode $MODE)"
 rm -rf dist
 npx vite build --mode "$MODE"
+npx vite build --mode "$MODE" -c vite.blog.config.js   # the blog template, into assets/blog/
 
 echo "==> Terraform apply ($ENV)"
 cd infra

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { partnersStrip, problem, how, brands, ai, t } from '../content.js';
+import { partnersStrip, problem, how, brands, ai, t, ctaHref } from '../content.js';
 import { Reveal, Swap, Phone, ScreenSlides, ScreenVideo, ScreenFade, Check, Arrow } from './ui.jsx';
 import { useInterval, useInView, useMouseGlide } from '../lib/hooks.js';
 
@@ -135,7 +135,7 @@ export function Brands({ mode }) {
           <h2 className="serif bb"><Accent parts={t(b.title, mode)} /></h2>
           <p className="muted bbp">{t(b.body, mode)}</p>
           <div className="steps3">{b.steps.map(([h, x]) => <div key={h}><b>{h}</b>{x}</div>)}</div>
-          <a className="btn btn-main" href="#contact">{t(b.cta, mode)} <Arrow /></a>
+          <a className="btn btn-main" href={ctaHref(mode, 'build_brand')}>{t(b.cta, mode)} <Arrow /></a>
         </Swap>
         <div className="bbphone"><div ref={glide} className="glide"><Phone className="small"><img className="screen" src={b.screen} alt="Your brand’s app" loading="lazy" /></Phone></div></div>
       </Reveal>

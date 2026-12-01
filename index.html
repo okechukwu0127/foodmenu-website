@@ -4,12 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <!-- Google Consent Mode v2: everything denied until the visitor accepts in the cookie banner.
+         A saved choice ('liberq-consent' in localStorage) is applied before GTM loads. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      var liberqConsent = null;
+      try {
+        liberqConsent = localStorage.getItem("liberq-consent");
+      } catch (e) {}
+      var liberqG = liberqConsent === "granted" ? "granted" : "denied";
+      gtag("consent", "default", {
+        ad_storage: liberqG,
+        ad_user_data: liberqG,
+        ad_personalization: liberqG,
+        analytics_storage: liberqG,
+        wait_for_update: 500,
+      });
+      gtag("js", new Date());
+    </script>
+    <!-- Google tag (GTM-WVVJPPGR) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WVVJPPGR"
+    ></script>
+
     <!-- Primary -->
     <title>LiberQ - Your restaurant. Your app. Your customers.</title>
-    <meta name="description" content="LiberQ gives restaurants and takeaways their own branded ordering app on iPhone, Android and the web - 0% commission on every order, QR ordering and an AI waiter that takes orders for you." />
+    <meta
+      name="description"
+      content="LiberQ gives restaurants and takeaways their own branded ordering app on iPhone, Android and the web - 0% commission on every order, QR ordering and an AI waiter that takes orders for you."
+    />
     <meta name="application-name" content="LiberQ" />
     <meta name="author" content="LiberQ" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
     <link rel="canonical" href="__SITE_URL__/" />
     <meta name="theme-color" content="#09080D" />
     <meta name="color-scheme" content="dark" />
@@ -26,21 +59,39 @@
     <meta property="og:site_name" content="LiberQ" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:url" content="__SITE_URL__/" />
-    <meta property="og:title" content="LiberQ - Your restaurant. Your app. Your customers." />
-    <meta property="og:description" content="Your own branded ordering app on iPhone, Android and the web. 0% commission, QR ordering from day one, and an AI waiter built in." />
+    <meta
+      property="og:title"
+      content="LiberQ - Your restaurant. Your app. Your customers."
+    />
+    <meta
+      property="og:description"
+      content="Your own branded ordering app on iPhone, Android and the web. 0% commission, QR ordering from day one, and an AI waiter built in."
+    />
     <meta property="og:image" content="__SITE_URL__/og-image.jpg" />
     <meta property="og:image:secure_url" content="__SITE_URL__/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="LiberQ: Your restaurant. Your app. Your customers. A branded restaurant ordering app showing £0.00 commission paid." />
+    <meta
+      property="og:image:alt"
+      content="LiberQ: Your restaurant. Your app. Your customers. A branded restaurant ordering app showing £0.00 commission paid."
+    />
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="LiberQ - Your restaurant. Your app. Your customers." />
-    <meta name="twitter:description" content="Your own branded ordering app on iPhone, Android and the web. 0% commission, QR ordering and an AI waiter built in." />
+    <meta
+      name="twitter:title"
+      content="LiberQ - Your restaurant. Your app. Your customers."
+    />
+    <meta
+      name="twitter:description"
+      content="Your own branded ordering app on iPhone, Android and the web. 0% commission, QR ordering and an AI waiter built in."
+    />
     <meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
-    <meta name="twitter:image:alt" content="LiberQ: Your restaurant. Your app. Your customers." />
+    <meta
+      name="twitter:image:alt"
+      content="LiberQ: Your restaurant. Your app. Your customers."
+    />
 
     <!-- Structured data for search engines -->
     <script type="application/ld+json">
@@ -52,14 +103,26 @@
             "@id": "__SITE_URL__/#organization",
             "name": "LiberQ",
             "url": "__SITE_URL__/",
-            "logo": { "@type": "ImageObject", "url": "__SITE_URL__/icon-512.png", "width": 512, "height": 512 },
+            "logo": {
+              "@type": "ImageObject",
+              "url": "__SITE_URL__/icon-512.png",
+              "width": 512,
+              "height": 512
+            },
             "image": "__SITE_URL__/og-image.jpg",
             "description": "White-label ordering apps for restaurants and takeaways, with 0% order commission and an AI waiter built in.",
             "email": "hello@liberq.co.uk",
             "telephone": "+44 7909 865259",
             "areaServed": { "@type": "Country", "name": "United Kingdom" },
             "contactPoint": [
-              { "@type": "ContactPoint", "contactType": "sales", "email": "hello@liberq.co.uk", "telephone": "+44 7909 865259", "areaServed": "GB", "availableLanguage": "English" }
+              {
+                "@type": "ContactPoint",
+                "contactType": "sales",
+                "email": "hello@liberq.co.uk",
+                "telephone": "+44 7909 865259",
+                "areaServed": "GB",
+                "availableLanguage": "English"
+              }
             ]
           },
           {
@@ -97,10 +160,34 @@
               "highPrice": "219",
               "offerCount": "4",
               "offers": [
-                { "@type": "Offer", "name": "Launch", "price": "29", "priceCurrency": "GBP", "description": "£29 per month plus 40p per order, capped at £129" },
-                { "@type": "Offer", "name": "Starter", "price": "79", "priceCurrency": "GBP", "description": "Per month" },
-                { "@type": "Offer", "name": "Growth", "price": "129", "priceCurrency": "GBP", "description": "Per month, AI waiter with voice" },
-                { "@type": "Offer", "name": "Pro", "price": "219", "priceCurrency": "GBP", "description": "Per site per month" }
+                {
+                  "@type": "Offer",
+                  "name": "Launch",
+                  "price": "29",
+                  "priceCurrency": "GBP",
+                  "description": "£29 per month plus 40p per order, capped at £129"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Starter",
+                  "price": "79",
+                  "priceCurrency": "GBP",
+                  "description": "Per month"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Growth",
+                  "price": "129",
+                  "priceCurrency": "GBP",
+                  "description": "Per month, AI waiter with voice"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Pro",
+                  "price": "219",
+                  "priceCurrency": "GBP",
+                  "description": "Per site per month"
+                }
               ]
             }
           }
@@ -111,12 +198,40 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <div style="max-width:720px;margin:60px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#F3F0EA;background:#09080D;line-height:1.6">
+      <div
+        style="
+          max-width: 720px;
+          margin: 60px auto;
+          padding: 0 20px;
+          font-family: system-ui, sans-serif;
+          color: #f3f0ea;
+          background: #09080d;
+          line-height: 1.6;
+        "
+      >
         <h1>LiberQ - Your restaurant. Your app. Your customers.</h1>
-        <p>LiberQ gives restaurants and takeaways their own branded ordering app on iPhone, Android and the web, with 0% commission on every order, QR ordering and an AI waiter that takes orders by voice or text.</p>
-        <p>Plans from £29 a month. Marketers can earn by introducing restaurants through the LiberQ partner programme.</p>
-        <p>Contact: <a style="color:#FFAB5C" href="mailto:hello@liberq.co.uk">hello@liberq.co.uk</a> · +44 7909 865259</p>
-        <p><a style="color:#FFAB5C" href="/privacy-policy">Privacy Policy</a> · <a style="color:#FFAB5C" href="/terms-conditions">Terms and Conditions</a></p>
+        <p>
+          LiberQ gives restaurants and takeaways their own branded ordering app
+          on iPhone, Android and the web, with 0% commission on every order, QR
+          ordering and an AI waiter that takes orders by voice or text.
+        </p>
+        <p>
+          Plans from £29 a month. Marketers can earn by introducing restaurants
+          through the LiberQ partner programme.
+        </p>
+        <p>
+          Contact:
+          <a style="color: #ffab5c" href="mailto:hello@liberq.co.uk"
+            >hello@liberq.co.uk</a
+          >
+          · +44 7909 865259
+        </p>
+        <p>
+          <a style="color: #ffab5c" href="/privacy-policy">Privacy Policy</a> ·
+          <a style="color: #ffab5c" href="/terms-conditions"
+            >Terms and Conditions</a
+          >
+        </p>
         <p>Please enable JavaScript to view the full website.</p>
       </div>
     </noscript>
