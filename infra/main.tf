@@ -1,13 +1,24 @@
 locals {
   # Environment comes from the Terraform workspace: `terraform workspace select dev|prod`
-  env = terraform.workspace
+  env           = terraform.workspace
+  custom_domain = lookup(var.custom_domains, local.env, null)
+  domain_names  = local.custom_domain == null ? toset([]) : local.custom_domain.names
+  domain_records = {
+    for record in setproduct(local.domain_names, toset(["A", "AAAA"])) :
+    "${record[0]}-${record[1]}" => { name = record[0], type = record[1] }
+  }
   # Resource names: "liberq" (prod) / "liberq-dev" (dev). AWS disallows dots in some of these names.
   name = local.env == "prod" ? var.project_name : "${var.project_name}-${local.env}"
   # Human-readable label shown in the AWS console: "liberq" / "liberq.dev"
   label = local.env == "prod" ? var.project_name : "${var.project_name}.${local.env}"
 
   site_dir = abspath(var.site_dir)
-  files    = fileset(local.site_dir, "**")
+  # Everything Terraform owns. The blog is not: the admin API writes blog/*
+  # (except the template), and blog assets are only ever added (blog.tf).
+  files = toset([
+    for f in fileset(local.site_dir, "**") : f
+    if !startswith(f, "assets/blog/") && (!startswith(f, "blog/") || f == "blog/_template.html")
+  ])
 
   content_types = {
     html        = "text/html; charset=utf-8"
@@ -95,6 +106,24 @@ data "aws_cloudfront_cache_policy" "optimized" {
 resource "aws_cloudfront_response_headers_policy" "site" {
   name = "${local.name}-headers-${random_id.suffix.hex}"
 
+  # The build marks the CSS and JS with crossorigin, so pages shown from another
+  # origin (the admin dashboard's blog preview) need this to load the site's
+  # styles, fonts and script. Public files, no cookies: any origin may read them.
+  cors_config {
+    access_control_allow_credentials = false
+    access_control_allow_headers {
+      items = ["*"]
+    }
+    access_control_allow_methods {
+      items = ["GET", "HEAD"]
+    }
+    access_control_allow_origins {
+      items = ["*"]
+    }
+    access_control_max_age_sec = 86400
+    origin_override            = false
+  }
+
   security_headers_config {
     content_type_options {
       override = true
@@ -119,9 +148,10 @@ resource "aws_cloudfront_response_headers_policy" "site" {
     }
   }
 
-  # Keep the dev site out of Google so it never competes with production.
+  # Keep private dev deployments out of Google; a workspace serving a public
+  # custom domain is indexable even if its existing resource names contain dev.
   dynamic "custom_headers_config" {
-    for_each = local.env == "dev" ? [1] : []
+    for_each = local.env == "dev" && local.custom_domain == null ? [1] : []
     content {
       items {
         header   = "X-Robots-Tag"
@@ -153,6 +183,7 @@ resource "aws_cloudfront_function" "clean_urls" {
 }
 
 resource "aws_cloudfront_distribution" "site" {
+  aliases             = local.domain_names
   enabled             = true
   is_ipv6_enabled     = true
   comment             = local.label
@@ -203,7 +234,24 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    cloudfront_default_certificate = local.custom_domain == null
+    acm_certificate_arn            = local.custom_domain == null ? null : local.custom_domain.certificate_arn
+    ssl_support_method             = local.custom_domain == null ? null : "sni-only"
+    minimum_protocol_version       = local.custom_domain == null ? "TLSv1" : "TLSv1.2_2021"
+  }
+}
+
+resource "aws_route53_record" "site" {
+  for_each = local.domain_records
+
+  zone_id = local.custom_domain.hosted_zone_id
+  name    = each.value.name
+  type    = each.value.type
+
+  alias {
+    name                   = aws_cloudfront_distribution.site.domain_name
+    zone_id                = aws_cloudfront_distribution.site.hosted_zone_id
+    evaluate_target_health = false
   }
 }
 
@@ -236,6 +284,9 @@ resource "aws_s3_object" "files" {
   source       = "${local.site_dir}/${each.value}"
   etag         = filemd5("${local.site_dir}/${each.value}")
   content_type = lookup(local.content_types, lower(element(split(".", each.value), length(split(".", each.value)) - 1)), "application/octet-stream")
+
+  # The blog template references assets/blog/*, so those go up first.
+  depends_on = [terraform_data.blog_assets]
 
   # index.html must always revalidate; hashed/static assets can cache for a long time.
   cache_control = endswith(each.value, ".html") ? "no-cache, no-store, must-revalidate" : "public, max-age=31536000, immutable"

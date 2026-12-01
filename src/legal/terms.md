@@ -95,6 +95,8 @@ You must not use the Services to:
 
 9.6 **Governing law.** These Terms and any dispute arising from them are governed by the law of England and Wales. The courts of England and Wales have exclusive jurisdiction, except that if you are a consumer living in Scotland or Northern Ireland you may also bring proceedings in your local courts.
 
+9.7 **YouTube.** Some of our services use YouTube API Services to publish LiberQ's own videos. By using any part of our services that relies on YouTube, you agree to be bound by the [YouTube Terms of Service](https://www.youtube.com/t/terms). See also the [Google Privacy Policy](https://policies.google.com/privacy) and section 6 of our Privacy Policy.
+
 ## Part B – Merchant terms
 
 ### 10. The subscription

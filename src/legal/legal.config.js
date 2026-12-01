@@ -4,9 +4,9 @@
 // The legal text itself is in terms.md and privacy.md beside this file.
 // ─────────────────────────────────────────────────────────────────────────────
 export const legal = {
-  companyName: '[COMPANY LEGAL NAME, e.g. LiberQ Ltd]',
-  companyNumber: '[COMPANY NUMBER]',
-  registeredOffice: '[REGISTERED OFFICE ADDRESS]',
+  companyName: 'LiberQ Creatives Limited',
+  companyNumber: '17602375',
+  registeredOffice: '127 Humber Avenue, Coventry, CV1 2AU',
   icoNumber: '[ICO REGISTRATION NUMBER]',
   email: 'hello@liberq.co.uk',
   privacyEmail: 'hello@liberq.co.uk',
@@ -14,8 +14,8 @@ export const legal = {
   hostingProvider: '[HOSTING PROVIDER]',
   emailProvider: '[EMAIL DELIVERY PROVIDER]',
   aiRetention: '[CONFIRM: e.g. up to 12 months, or until the customer deletes the conversation]',
-  effectiveDate: '14 November 2026',
-  version: '1.0',
+  effectiveDate: '27 November 2026',
+  version: '1.1',
 };
 
 export const legalPages = {

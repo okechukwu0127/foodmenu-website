@@ -4,6 +4,16 @@ variable "aws_region" {
   default     = "ap-south-1"
 }
 
+variable "custom_domains" {
+  description = "Public domain settings by workspace. Certificates must be issued in us-east-1 and cover all names."
+  type = map(object({
+    names           = set(string)
+    certificate_arn = string
+    hosted_zone_id  = string
+  }))
+  default = {}
+}
+
 variable "aws_profile" {
   description = "AWS CLI profile to deploy with."
   type        = string

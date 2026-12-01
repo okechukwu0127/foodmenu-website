@@ -28,7 +28,9 @@ We are committed to handling personal data lawfully, fairly and transparently, i
 ### Website visitors
 
 - Technical data such as your IP address, browser type, device and pages visited, collected by our hosting provider in server logs for security.
-- A small preference saved in your browser's local storage, recording that you have visited before so that the first background "look" is shown only once. We do not use advertising or analytics cookies.
+- A small preference saved in your browser's local storage, recording that you have visited before so that the first background "look" is shown only once.
+- Your cookie choice, saved in your browser's local storage so we do not ask again.
+- **Analytics cookies, only if you accept them.** With your consent we use Google Tag Manager and Google Analytics, provided by Google, to see which pages are visited and how the site is used. If you reject them, or until you choose, these cookies are not set. You can change your choice at any time with the "Cookie settings" link at the bottom of the site.
 
 ### Demo requests and partner applications
 
@@ -76,7 +78,19 @@ When we rely on legitimate interests, we have balanced our interests against you
 
 5.4 The AI Waiter does not make decisions that have legal or similarly significant effects on you. Its suggestions can be wrong, so always check allergen information with the restaurant.
 
-## 6. Who we share data with
+## 6. Our social media channels and YouTube API Services
+
+6.1 LiberQ publishes its own videos, including the LiberQ Tech Talk series, on its YouTube channel and on our LinkedIn and X accounts. Our staff use our admin dashboard to post these videos. To upload to YouTube, the dashboard uses **YouTube API Services**. By using any part of our services that relies on YouTube, you agree to be bound by the [YouTube Terms of Service](https://www.youtube.com/t/terms). Google's handling of data is described in the [Google Privacy Policy](https://policies.google.com/privacy).
+
+6.2 **What we access.** When an authorised LiberQ staff member connects one of our own channels, we ask the platform only for the access needed to publish our videos and to read the channel's basic details. For YouTube, that is permission to upload videos and to read the channel's name.
+
+6.3 **What we store.** For each connected channel we store its ID, name and handle, the name of the staff member who connected it, and the access and refresh tokens the platform issues. The tokens are **encrypted** (AES-256) and are only used by our servers. We do not collect or store any data about viewers or other YouTube, LinkedIn or X users, and we do not share this data with anyone.
+
+6.4 **How we use it.** Only to publish LiberQ's own videos and posts, and to show in our dashboard which channel is connected and where each video was published.
+
+6.5 **Revoking access.** A connected channel can be disconnected at any time in our admin dashboard, which deletes its stored tokens straight away. Access to YouTube can also be revoked at any time through Google's security settings at [security.google.com/settings/security/permissions](https://security.google.com/settings/security/permissions). Once access is revoked, the stored tokens no longer work, and we delete them within 30 days.
+
+## 7. Who we share data with
 
 We do not sell personal data. We share it only where necessary, with:
 
@@ -91,11 +105,11 @@ We do not sell personal data. We share it only where necessary, with:
 
 All our processors are bound by written contracts that require them to keep data secure and to use it only on our instructions.
 
-## 7. International transfers
+## 8. International transfers
 
 Some of our providers process data outside the UK, including in the United States and the European Economic Area. Where this happens, we make sure the transfer is protected by UK adequacy regulations (including the UK Extension to the EU–US Data Privacy Framework where the provider is certified) or by the ICO's International Data Transfer Agreement or Addendum, together with any additional safeguards needed.
 
-## 8. How long we keep data
+## 9. How long we keep data
 
 | Data | How long we keep it |
 |---|---|
@@ -108,11 +122,11 @@ Some of our providers process data outside the UK, including in the United State
 
 When data is no longer needed, we securely delete or anonymise it.
 
-## 9. How we protect your data
+## 10. How we protect your data
 
 We use appropriate technical and organisational measures to protect personal data, including encryption in transit, access controls based on job role, password hashing, rate limiting and monitoring of our systems. No system is completely secure, but we work to protect your data and will notify you and the ICO of a personal data breach where the law requires.
 
-## 10. Your rights
+## 11. Your rights
 
 Under data protection law you have the right to:
 
@@ -128,24 +142,24 @@ To exercise any of these rights, contact us using the details in section 1. We w
 
 If your request relates to an order you placed with a restaurant, we will pass it to the restaurant (the controller) and help it respond.
 
-## 11. Complaints
+## 12. Complaints
 
-11.1 If you are unhappy with how we have handled your personal data, please tell us first so that we can put it right. You can complain by emailing [{{privacyEmail}}](mailto:{{privacyEmail}}) with the subject "Data protection complaint". We will acknowledge your complaint within 30 days, look into it without undue delay, and tell you the outcome.
+12.1 If you are unhappy with how we have handled your personal data, please tell us first so that we can put it right. You can complain by emailing [{{privacyEmail}}](mailto:{{privacyEmail}}) with the subject "Data protection complaint". We will acknowledge your complaint within 30 days, look into it without undue delay, and tell you the outcome.
 
-11.2 You also have the right to complain to the Information Commissioner's Office: [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/), helpline 0303 123 1113.
+12.2 You also have the right to complain to the Information Commissioner's Office: [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/), helpline 0303 123 1113.
 
-## 12. Children
+## 13. Children
 
 Our website and merchant services are intended for adults. Customers must be at least 13 to create an account in a Merchant App, and at least 18 to order alcohol or other age-restricted products. We do not knowingly collect personal data from children under 13. If you believe a child has given us personal data, please contact us and we will delete it.
 
-## 13. Marketing
+## 14. Marketing
 
 We will only send you marketing emails where you have agreed to receive them or where the law allows us to do so for similar services you have shown interest in. Every marketing email includes an unsubscribe link, and you can also opt out by contacting us. Merchants are responsible for any marketing they send their own customers.
 
-## 14. Changes to this policy
+## 15. Changes to this policy
 
 We may update this Privacy Policy from time to time. The latest version will always be published on this page with its effective date. If we make significant changes, we will tell you by email or through our services where appropriate.
 
-## 15. Contact us
+## 16. Contact us
 
 {{companyName}} · {{registeredOffice}} · [{{privacyEmail}}](mailto:{{privacyEmail}}) · {{phone}}

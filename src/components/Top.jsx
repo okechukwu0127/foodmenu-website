@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { nav, hero, looks, t, demoLink } from '../content.js';
+import { nav, hero, looks, t, demoLink, ctaHref } from '../content.js';
 import { Phone, ScreenVideo, Swap, Check, Arrow } from './ui.jsx';
 import { mouse } from '../lib/motion.js';
 
@@ -25,8 +25,9 @@ export function Nav({ mode, setMode }) {
         </div>
         <div className="navr">
           <a href="#beta">{nav.beta}</a>
+          <a className="navblog" href="/blog">{nav.blog}</a>
           <a className="btn btn-line sm navdemo" href={demoLink('nav')} target="_blank" rel="noopener"><span className="livedot" aria-hidden />{nav.demo}</a>
-          <a className="btn btn-main sm" href="#contact">{t(nav.cta, mode)}</a>
+          <a className="btn btn-main sm" href={ctaHref(mode, 'nav')}>{t(nav.cta, mode)}</a>
         </div>
       </div>
     </nav>
@@ -76,7 +77,7 @@ export function Hero({ mode, look, setLook }) {
             <h1 className="serif">{title.lines.map((l, i) => <span key={l} className="ln" style={{ animationDelay: `${i * 120}ms` }}>{l}<br /></span>)}<em className="gel ln" style={{ animationDelay: `${title.lines.length * 120}ms` }}>{title.accent}</em></h1>
             <p className="lead">{t(hero.lead, mode)}</p>
             <div className="btns">
-              <a className="btn btn-main" href="#contact">{t(hero.cta, mode)} <Arrow /></a>
+              <a className="btn btn-main" href={ctaHref(mode, 'hero')}>{t(hero.cta, mode)} <Arrow /></a>
               <a className="btn btn-line" href="#how">{t(hero.secondary, mode)}</a>
             </div>
             <div className="ticks">{t(hero.ticks, mode).map((x) => <span key={x}><Check />{x}</span>)}</div>

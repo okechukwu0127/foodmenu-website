@@ -9,3 +9,6 @@ infra/*.tfstate
 infra/terraform.tfstate.d/
 infra/*.tfstate.*
 infra/.terraform.lock.hcl.bak
+
+# local-only deliverables
+/deliverables

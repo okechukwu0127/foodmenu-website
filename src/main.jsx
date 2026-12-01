@@ -10,9 +10,15 @@ import 'lenis/dist/lenis.css';
 import './styles.css';
 import App from './App.jsx';
 import Legal from './components/Legal.jsx';
+import CookieBanner from './components/CookieBanner.jsx';
 import { legalPages } from './legal/legal.config.js';
 
 // /privacy-policy and /terms-conditions are their own pages; everything else is the one-page site.
 const path = window.location.pathname.replace(/\/+$/, '') || '/';
 const legalPage = legalPages[path];
-createRoot(document.getElementById('root')).render(<React.StrictMode>{legalPage ? <Legal page={legalPage} /> : <App />}</React.StrictMode>);
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    {legalPage ? <Legal page={legalPage} /> : <App />}
+    <CookieBanner />
+  </React.StrictMode>,
+);

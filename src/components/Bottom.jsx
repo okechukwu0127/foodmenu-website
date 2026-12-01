@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { forRestaurants as FR, forPartners as FP, contact as C, footer, site, ukCities, t } from '../content.js';
-import { Reveal, Swap, Check } from './ui.jsx';
+import { forRestaurants as FR, forPartners as FP, contact as C, footer, site, ukCities, t, signupLink } from '../content.js';
+import { Reveal, Swap, Check, Arrow } from './ui.jsx';
 import { gbp } from '../lib/hooks.js';
 import { submitBeta, submitLead } from '../lib/api.js';
+import { openCookieSettings } from './CookieBanner.jsx';
+import { legal } from '../legal/legal.config.js';
 
 function Range({ label, value, display, min, max, step, onChange }) {
   const p = ((value - min) / (max - min)) * 100;
@@ -156,6 +158,18 @@ function BetaForm() {
   );
 }
 
+function SignupCard() {
+  const s = C.signup;
+  return (
+    <div className="card form">
+      <b className="ft">{s.title}</b>
+      <p className="muted signup-body">{s.body}</p>
+      <a className="btn btn-main wide" href={signupLink('contact')}>{s.button} <Arrow /></a>
+      <p className="muted signup-talk">{s.talk} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  );
+}
+
 export function Contact({ mode }) {
   return (
     <section id="contact"><div className="wrap">
@@ -163,17 +177,37 @@ export function Contact({ mode }) {
         <h2 className="serif">{t(C.title, mode).map((l, i, a) => <span key={l}>{l}{i < a.length - 1 && <br />}</span>)}</h2>
         <p className="sub muted">{t(C.sub, mode)}</p>
       </Swap></Reveal>
-      <Reveal className="ctas"><LeadForm mode={mode} /><BetaForm /></Reveal>
+      <Reveal className="ctas">{mode === 'restaurant' ? <SignupCard /> : <LeadForm mode={mode} />}<BetaForm /></Reveal>
     </div></section>
+  );
+}
+
+// LiberQ on social media. The YouTube icon keeps YouTube's own colours (their brand rules).
+const SOCIALS = [
+  { key: 'youtube', label: 'LiberQ Tech Talk on YouTube', href: 'https://www.youtube.com/@liberq-tech-talk',
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg> },
+  { key: 'linkedin', label: 'LiberQ on LinkedIn', href: 'https://www.linkedin.com/company/liberq/posts',
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> },
+  { key: 'x', label: 'LiberQ on X', href: 'https://x.com/liberq0',
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg> },
+];
+
+function Socials() {
+  return (
+    <span className="socials">
+      {SOCIALS.map((s) => (
+        <a key={s.key} className={`social social--${s.key}`} href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}>{s.icon}</a>
+      ))}
+    </span>
   );
 }
 
 export function Footer() {
   return (
     <footer><div className="wrap fw">
-      <img src="/assets/brand/logo.svg" alt="LiberQ" />
+      <span className="fbrand"><img src="/assets/brand/logo.svg" alt="LiberQ" /><Socials /></span>
       <span>{footer.line} · <a href={`mailto:${site.email}`}>{site.email}</a></span>
-      <span className="flinks"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-conditions">Terms and Conditions</a><span>© {site.year} LiberQ</span></span>
+      <span className="flinks"><a href="/blog">Blog</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-conditions">Terms and Conditions</a><button type="button" className="linkbtn" onClick={openCookieSettings}>Cookie settings</button><span>© {site.year} {legal.companyName} · Registered in England and Wales, company no. {legal.companyNumber}</span></span>
     </div></footer>
   );
 }

@@ -16,8 +16,9 @@ export const nav = {
     partner: { label: "I want to earn", hint: "Become a partner" },
   },
   beta: "Join the beta",
+  blog: "Blog",
   demo: "Live demo",
-  cta: { restaurant: "Book a demo", partner: "Apply now" },
+  cta: { restaurant: "Sign up", partner: "Apply now" },
 };
 
 // The live demo web app. Change VITE_DEMO_URL in .env to point somewhere else.
@@ -25,6 +26,13 @@ export const DEMO_URL = import.meta.env.VITE_DEMO_URL || "https://app.liberq.co.
 // Adds tracking tags so you can see which button people clicked (nav, callout…).
 export const demoLink = (place) =>
   `${DEMO_URL}/?utm_source=website&utm_medium=${place}&utm_campaign=live_demo`;
+
+// Restaurant sign-up (vendor portal). Change VITE_SIGNUP_URL in .env to point somewhere else.
+export const SIGNUP_URL = import.meta.env.VITE_SIGNUP_URL || "https://vendor.liberq.co.uk/signup";
+export const signupLink = (place) =>
+  `${SIGNUP_URL}?utm_source=website&utm_medium=${place}&utm_campaign=restaurant_signup`;
+// Main call-to-action: restaurants go to the sign-up page, partners to the form below.
+export const ctaHref = (mode, place) => (mode === "restaurant" ? signupLink(place) : "#contact");
 
 // "Try the live demo" callout (after the "Let’s build your brand next" section).
 export const liveDemo = {
@@ -46,6 +54,27 @@ export const liveDemo = {
   qrSub: "Point your camera at the code",
   qr: "/assets/brand/demo-qr.svg",
   screen: "/assets/screens/ai-picks.webp",
+};
+
+// "Book a call" callout. The button opens Calendly in a pop-up.
+// Change VITE_CALENDLY_URL in .env to point at a different booking page.
+export const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL || "https://calendly.com/hello-liberq/30min?month=2026-12";
+export const meeting = {
+  eyebrow: { restaurant: "Talk to a human", partner: "Talk to the founder" },
+  title: {
+    restaurant: ["Rather talk it through?", "Book a 30-min call."],
+    partner: ["Questions about partnering?", "Book a 30-min call."],
+  },
+  body: {
+    restaurant:
+      "Pick a time that suits you and we’ll walk you through LiberQ, your menu, pricing and how fast you can go live. No pressure, no slides.",
+    partner:
+      "Pick a time that suits you and we’ll go through how partnering works, what you earn and how to pitch your first restaurant.",
+  },
+  cta: "Pick a time",
+  note: "Free · 30 minutes · no obligation",
+  modalTitle: "Book a call with LiberQ",
+  close: "Close",
 };
 
 // Background looks behind the hero (shown under a dark veil). First visit = aurora.
@@ -91,7 +120,7 @@ export const hero = {
     partner:
       "Introduce local restaurants to LiberQ. Earn a bonus when they go live, plus monthly commission while they grow. No fee to join.",
   },
-  cta: { restaurant: "Book a free demo", partner: "Become a partner" },
+  cta: { restaurant: "Get your app", partner: "Become a partner" },
   secondary: { restaurant: "See how it works", partner: "How partners earn" },
   ticks: {
     restaurant: [
@@ -600,8 +629,14 @@ export const contact = {
   },
   sub: {
     restaurant:
-      "Book a 20-minute demo. We’ll show you your brand on a real phone.",
+      "Create your LiberQ account and start setting up your branded app.",
     partner: "Apply in two minutes. We’ll send your partner kit the same day.",
+  },
+  signup: {
+    title: "Sign up your restaurant",
+    body: "Create your account on the LiberQ vendor portal and start building your branded ordering app.",
+    button: "Sign up now",
+    talk: "Prefer a walkthrough first? Email",
   },
   form: {
     restaurant: {
